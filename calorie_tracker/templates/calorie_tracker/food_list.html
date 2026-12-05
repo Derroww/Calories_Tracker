@@ -1,0 +1,42 @@
+{% extends "calorie_tracker/base.html" %}
+
+{% block content %}
+  <!-- Daily total -->
+  <section class="mb-6 rounded-lg bg-green-600 p-6 text-center text-white">
+    <p>Total today</p>
+    <p class="text-4xl font-bold">{{ total }} kcal</p>
+  </section>
+
+  <!-- Add food -->
+  <form method="post" class="mb-6 space-y-3 rounded-lg bg-white p-4 shadow">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="w-full rounded bg-green-600 py-2 text-white hover:bg-green-700">Add food</button>
+  </form>
+
+  <!-- Today's foods -->
+  <ul class="space-y-2">
+    {% for item in items %}
+      <li class="flex items-center justify-between gap-3 rounded-lg bg-white p-4 shadow">
+        <span class="break-words">{{ item.name }}: <strong>{{ item.calories }} kcal</strong></span>
+        <div class="flex gap-3">
+          <a href="{% url 'edit_food' item.pk %}" class="text-blue-600 hover:underline">Edit</a>
+          <form method="post" action="{% url 'delete_food' item.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="text-red-600 hover:underline">Remove</button>
+          </form>
+        </div>
+      </li>
+    {% empty %}
+      <li class="text-center text-gray-500">No food added today.</li>
+    {% endfor %}
+  </ul>
+
+  {% if items %}
+    <form method="post" action="{% url 'reset_day' %}" class="mt-6"
+          onsubmit="return confirm('Clear all of today\'s items?');">
+      {% csrf_token %}
+      <button type="submit" class="w-full rounded border border-red-600 py-2 text-red-600 hover:bg-red-50">Reset day</button>
+    </form>
+  {% endif %}
+{% endblock %}

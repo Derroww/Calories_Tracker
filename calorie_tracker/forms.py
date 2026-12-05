@@ -9,3 +9,8 @@ class FoodItemForm(forms.ModelForm):
     class Meta:
         model = FoodItem
         fields = ["name", "calories"]  # date is set automatically
+        
+        widgets = {
+        "name": forms.TextInput(attrs={"class": "w-full rounded border p-2"}),
+        "calories": forms.NumberInput(attrs={"class": "w-full rounded border p-2", "min": 1}),
+        }
