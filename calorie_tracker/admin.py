@@ -1,3 +1,10 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import FoodItem
+
+
+@admin.register(FoodItem)
+class FoodItemAdmin(admin.ModelAdmin):
+    list_display = ("name", "calories", "user", "date")
+    list_filter = ("date", "user")
+    search_fields = ("name", "user__username")

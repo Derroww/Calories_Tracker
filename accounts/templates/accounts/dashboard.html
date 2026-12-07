@@ -1,0 +1,21 @@
+{% extends "calorie_tracker/base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+  <h2 class="mb-4 text-xl font-semibold">All users: today</h2>
+  <div class="overflow-x-auto rounded-lg bg-white shadow">
+    <table class="w-full text-left">
+      <thead class="bg-gray-50 text-sm text-gray-600">
+        <tr><th class="p-3">User</th><th class="p-3">Items</th><th class="p-3">Calories</th></tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr class="border-t">
+            <td class="p-3">{{ u.username }}{% if u.is_staff %} <span class="text-xs text-green-700">(staff)</span>{% endif %}</td>
+            <td class="p-3">{{ u.items_today }}</td>
+            <td class="p-3">{{ u.calories_today|default:0 }} kcal</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,6 +1,7 @@
 from django.db import models
 from django.core.validators import MinValueValidator
 from django.utils import timezone
+from django.conf import settings
 
 # Create your models here.
 class FoodItem(models.Model):
@@ -12,3 +13,7 @@ class FoodItem(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.calories} kcal)"
+    
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True
+    )  # null=True only so rows saved before accounts existed still migrate

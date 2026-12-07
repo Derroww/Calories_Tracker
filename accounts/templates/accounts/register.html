@@ -1,0 +1,11 @@
+{% extends "calorie_tracker/base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+  <form method="post" class="space-y-3 rounded-lg bg-white p-4 shadow">
+    {% csrf_token %}
+    <h2 class="text-xl font-semibold">Create an account</h2>
+    {{ form.as_p }}
+    <button type="submit" class="w-full rounded bg-green-600 py-2 text-white hover:bg-green-700">Register</button>
+    <p class="text-center text-sm">Already registered? <a href="{% url 'login' %}" class="text-blue-600 hover:underline">Log in</a></p>
+  </form>
+{% endblock %}
