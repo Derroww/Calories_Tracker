@@ -73,7 +73,7 @@ These steps use Git Bash on Windows. Adjust the activate path on macOS or Linux 
    ```
    SECRET_KEY=a-long-random-string
    DEBUG=True
-   DATABASE_URL=postgres://postgres:YOUR_PASSWORD@localhost:5432/calories_db
+   DATABASE_URL=postgresql://sarahm:YQZPGGv9sxLGrtUg2HNDLGtUbH75By36@dpg-dcb1n8ou01pc73es5he0-a/calories_db_caih
    ```
    Never commit `.env`. If your password contains special characters such as `@` or `#`, URL-encode them.
 
