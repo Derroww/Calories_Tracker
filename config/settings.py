@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'calorie_tracker',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -124,6 +125,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+LOGIN_URL = "login"                 # where @login_required sends anonymous users
+LOGIN_REDIRECT_URL = "food_list"    # after logging in
+LOGOUT_REDIRECT_URL = "login"       # after logging out
 
 
 # Email
