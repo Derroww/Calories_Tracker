@@ -50,7 +50,7 @@ These steps use Git Bash on Windows. Adjust the activate path on macOS or Linux 
 1. **Clone the repository**
    ```bash
    git clone https://github.com/mathekasarah-prog/Calories_Tracker.git
-   cd YOUR-REPO
+   cd Calories_Tracker
    ```
 
 2. **Create and activate a virtual environment**
